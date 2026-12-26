@@ -27,6 +27,20 @@ The demo runs fully in the browser. It has no account, AI service, database or p
 
 The interface polish pass used [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
+## Deployment
+
+The site is deployed on **Cloudflare Pages**, connected to this repository:
+
+| | |
+|---|---|
+| Live URL | https://lectern-48a.pages.dev |
+| Cloudflare project | `lectern` (Workers & Pages dashboard) |
+| Production branch | `main` — every push deploys automatically |
+| Preview deploys | every other branch and pull request gets its own URL |
+| Build command | none (static files are served from the repo root) |
+
+No manual deploy step exists: push to `main` and Cloudflare builds and publishes. Pull requests get preview URLs, and Cloudflare comments them on the PR.
+
 ## Confidence labels
 - **Verified**: read from the vendor's or a named source's page in December 2026.
 - **Assumption**: an estimate or recollection. Confirm it in Phase 0 before relying on it.
