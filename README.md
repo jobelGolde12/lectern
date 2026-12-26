@@ -25,6 +25,8 @@ Run it locally with `python3 -m http.server 4173`, then open `http://127.0.0.1:4
 
 The demo runs fully in the browser. It has no account, AI service, database or payment system. The PowerPoint download is built in the browser with PptxGenJS. The PDF button uses the browser's print dialog. Font and library licences are in `assets/fonts/licenses/` and `assets/vendor/licenses/`.
 
+The interface polish pass used [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## Confidence labels
 - **Verified**: read from the vendor's or a named source's page in December 2026.
 - **Assumption**: an estimate or recollection. Confirm it in Phase 0 before relying on it.

@@ -450,13 +450,13 @@
     undoBtn.disabled = undoStack.length === 0;
     markSaved();
     renderAll();
-    setAskStatus('Undone.', false);
-    showToast('Last change undone.');
+    setAskStatus('Undone', false);
+    showToast('Last change undone');
   }
   function cycleTheme() {
     const next = THEME_ORDER[(THEME_ORDER.indexOf(deck.theme) + 1) % THEME_ORDER.length];
     applyTheme(next, true);
-    showToast(`${THEMES[next].name} theme applied.`);
+    showToast(`${THEMES[next].name} theme applied`);
   }
   function applyTheme(themeId, recordHistory) {
     if (!THEMES[themeId] || themeId === deck.theme) return;
@@ -520,7 +520,7 @@
       next = action === 'simplify' ? base.map(text => applyRules(text.replace(/…$/, ''), SIMPLE_RULES)) : base.map(text => text.replace(/…$/, ''));
     }
     if (next.join('|') === before) {
-      setAskStatus(action === 'shorten' ? 'This slide is already short.' : 'This slide is already in that style.', true);
+      setAskStatus(action === 'shorten' ? 'This slide is already short' : 'This slide is already in that style', true);
       return false;
     }
     pushHistory();
@@ -528,7 +528,7 @@
     markSaved();
     renderMainSlide();
     $('.thumb.is-active .thumb-canvas', slideStrip).innerHTML = slideMarkup(slide, deck.current, deck);
-    const messages = { shorten: 'Shortened. Undo is in the top bar.', formal: 'Made more formal. Undo is in the top bar.', simplify: 'Simplified. Undo is in the top bar.' };
+    const messages = { shorten: 'Shortened · undo is in the top bar', formal: 'Made more formal · undo is in the top bar', simplify: 'Simplified · undo is in the top bar' };
     setAskStatus(messages[action], false);
     return true;
   }
@@ -536,7 +536,7 @@
     event.preventDefault();
     const value = askInput.value.trim();
     if (!value) {
-      setAskStatus('Type a change first, for example “shorten”.', true);
+      setAskStatus('Type a change first, for example “shorten”', true);
       askInput.focus();
       return;
     }
@@ -546,7 +546,7 @@
     else if (/simplif|simple|plain/.test(lower)) action = 'simplify';
     else if (/formal|professional/.test(lower)) action = 'formal';
     if (!action) {
-      setAskStatus('This preview understands “shorten”, “simplify” and “make formal”.', true);
+      setAskStatus('This preview understands “shorten”, “simplify” and “make formal”', true);
       return;
     }
     if (rewriteSlide(action)) askInput.value = '';
@@ -558,7 +558,7 @@
   function lockScroll() { html.classList.add('modal-open'); }
   function unlockScrollIfIdle() { if (!document.querySelector('dialog[open]')) html.classList.remove('modal-open'); }
   function lockOutlineDialog() {
-    outlineEyebrow.innerHTML = '<span class="eyebrow-num">02</span> Outline';
+    outlineEyebrow.textContent = 'Outline';
     outlineStage.hidden = false;
     generationStage.hidden = true;
     outlineLede.textContent = outlineLedeDefault;
@@ -604,7 +604,7 @@
     const count = pendingDeck.slides.length;
     outlineStage.hidden = true;
     generationStage.hidden = false;
-    outlineEyebrow.innerHTML = '<span class="eyebrow-num">03</span> Building';
+    outlineEyebrow.textContent = 'Building';
     generationTitle.textContent = 'Writing your slides…';
     generationStep.textContent = 'Starting from your approved outline.';
     progressTrack.setAttribute('aria-valuenow', '0');
@@ -682,7 +682,7 @@
       demoShell.scrollIntoView({ behavior: scrollBehavior, block: 'center' });
       const activeThumb = $('.thumb.is-active', slideStrip);
       if (activeThumb) activeThumb.focus({ preventScroll: true });
-      showToast('Your demo deck is ready. Edit it below.');
+      showToast('Your demo deck is ready to edit');
     }, 40);
   }
 
@@ -697,7 +697,7 @@
   function handlePromptSubmit(value) {
     const text = value.trim();
     if (!text) {
-      setPromptError('Add a topic first. One sentence is enough.');
+      setPromptError('Add a topic first — one sentence is enough');
       promptInput.focus();
       return;
     }
@@ -848,7 +848,7 @@
       }
       const fileName = `${fileSafeTitle(deck.title)}-lectern-demo.pptx`;
       await pptx.writeFile({ fileName });
-      setExportStatus(`Downloaded ${fileName}. Open it in PowerPoint and try editing any line.`);
+      setExportStatus(`Downloaded ${fileName}. Open it in PowerPoint and try editing any line`);
     } catch (error) {
       console.error(error);
       setExportStatus('The file could not be built. Your deck is safe. Try again.', true);
@@ -866,7 +866,7 @@
      ========================================================= */
   function printToPdf() {
     printRoot.innerHTML = deck.slides.map((slide, index) => `<div class="print-page">${slideMarkup(slide, index, deck)}</div>`).join('');
-    setExportStatus('Print window opened. Choose “Save as PDF” and turn on background graphics.');
+    setExportStatus('Print window opened. Choose “Save as PDF” and turn on background graphics');
     window.print();
   }
   window.addEventListener('afterprint', () => { printRoot.innerHTML = ''; });
@@ -961,7 +961,7 @@
     const empty = inputs.find(input => !input.value.trim());
     if (empty) {
       empty.focus();
-      outlineLede.textContent = 'Every slide needs a title before we can build it.';
+      outlineLede.textContent = 'Every slide needs a title before we can build it';
       outlineLede.style.color = 'var(--accent-deep)';
       return;
     }
@@ -1045,7 +1045,7 @@
     setAskStatus(askStatusDefault, false);
     saveState.textContent = 'Saved 14:02';
     renderAll();
-    showToast('Demo reset to the climate lesson.');
+    showToast('Demo reset to the climate lesson');
   });
 
   // notes
@@ -1074,8 +1074,8 @@
       const selected = card.dataset.theme;
       const changed = selected !== deck.theme;
       applyTheme(selected, true);
-      if (changed) showToast(`${THEMES[selected].name} theme applied to the deck.`);
-      else showToast(`${THEMES[selected].name} is already in use.`);
+      if (changed) showToast(`${THEMES[selected].name} theme applied to the deck`);
+      else showToast(`${THEMES[selected].name} is already in use`);
       setTimeout(() => {
         demoShell.scrollIntoView({ behavior: scrollBehavior, block: 'center' });
         themeBtn.focus({ preventScroll: true });
@@ -1095,11 +1095,11 @@
       if (billing === 'yearly') {
         proAmount.textContent = '39';
         proPeriod.textContent = '/ year';
-        proNote.textContent = 'About $3.25 a month, billed yearly. Save $21.';
+        proNote.textContent = 'About $3.25 a month, billed yearly · save $21';
       } else {
         proAmount.textContent = '5';
         proPeriod.textContent = '/ month';
-        proNote.textContent = 'Billed monthly. Cancel in two clicks.';
+        proNote.textContent = 'Billed monthly · cancel in two clicks';
       }
     });
   });
