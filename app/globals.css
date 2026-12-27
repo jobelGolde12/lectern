@@ -1,16 +1,16 @@
 /* =========================================================
    FONTS
    ========================================================= */
-@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url('assets/fonts/instrument-sans-latin.woff2') format('woff2')}
-@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/instrument-serif-latin.woff2') format('woff2')}
-@font-face{font-family:'Gelasio';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/gelasio-400-latin.woff2') format('woff2')}
-@font-face{font-family:'Gelasio';font-style:normal;font-weight:500 600;font-display:swap;src:url('assets/fonts/gelasio-600-latin.woff2') format('woff2')}
-@font-face{font-family:'Gelasio';font-style:normal;font-weight:700;font-display:swap;src:url('assets/fonts/gelasio-700-latin.woff2') format('woff2')}
-@font-face{font-family:'Carlito';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/carlito-400-latin.woff2') format('woff2')}
-@font-face{font-family:'Carlito';font-style:normal;font-weight:700;font-display:swap;src:url('assets/fonts/carlito-700-latin.woff2') format('woff2')}
-@font-face{font-family:'Arimo';font-style:normal;font-weight:400 700;font-display:swap;src:url('assets/fonts/arimo-400-700-latin.woff2') format('woff2')}
-@font-face{font-family:'Tinos';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/tinos-400-latin.woff2') format('woff2')}
-@font-face{font-family:'Tinos';font-style:normal;font-weight:700;font-display:swap;src:url('assets/fonts/tinos-700-latin.woff2') format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url('/assets/fonts/instrument-sans-latin.woff2') format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/instrument-serif-latin.woff2') format('woff2')}
+@font-face{font-family:'Gelasio';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/gelasio-400-latin.woff2') format('woff2')}
+@font-face{font-family:'Gelasio';font-style:normal;font-weight:500 600;font-display:swap;src:url('/assets/fonts/gelasio-600-latin.woff2') format('woff2')}
+@font-face{font-family:'Gelasio';font-style:normal;font-weight:700;font-display:swap;src:url('/assets/fonts/gelasio-700-latin.woff2') format('woff2')}
+@font-face{font-family:'Carlito';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/carlito-400-latin.woff2') format('woff2')}
+@font-face{font-family:'Carlito';font-style:normal;font-weight:700;font-display:swap;src:url('/assets/fonts/carlito-700-latin.woff2') format('woff2')}
+@font-face{font-family:'Arimo';font-style:normal;font-weight:400 700;font-display:swap;src:url('/assets/fonts/arimo-400-700-latin.woff2') format('woff2')}
+@font-face{font-family:'Tinos';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/tinos-400-latin.woff2') format('woff2')}
+@font-face{font-family:'Tinos';font-style:normal;font-weight:700;font-display:swap;src:url('/assets/fonts/tinos-700-latin.woff2') format('woff2')}
 
 /* =========================================================
    TOKENS + BASE

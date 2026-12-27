@@ -12,34 +12,78 @@
 4. When a decision changes, edit the owning document. Each fact has one home.
 
 ## Preview website
-A static, dependency-free preview site is built from this plan.
+A preview site is built from this plan. It is now a Next.js 16 project (App Router, React 19, TypeScript) with the same design, theme, content, layout and demo behaviour as before.
 
-| File | Purpose |
+| File or folder | Purpose |
 |---|---|
-| `index.html` | Landing page, live editor demo, pricing, FAQ and dialogs |
-| `styles.css` | Editorial layout, six slide themes, responsive rules and print styles |
-| `script.js` | Outline review, deck generation, editing, undo, present mode and exports |
-| `assets/` | Self-hosted fonts, three demo images, and PptxGenJS 4.0.1 (MIT) |
+| `app/layout.tsx` | Metadata, font preloads and the root layout |
+| `app/page.tsx` | Landing page and structured data (JSON-LD) |
+| `app/globals.css` | Editorial layout, six slide themes, responsive rules and print styles |
+| `components/` | Page sections, editor demo, dialogs and the deck state hook |
+| `lib/deck.ts` | Deck types, themes, layouts, presets and text rewrite rules |
+| `lib/api.ts` | Optional REST API client for outlines (`NEXT_PUBLIC_API_URL`) |
+| `public/assets/` | Self-hosted fonts, three demo images |
 
-Run it locally with `python3 -m http.server 4173`, then open `http://127.0.0.1:4173`.
+Run it locally:
 
-The demo runs fully in the browser. It has no account, AI service, database or payment system. The PowerPoint download is built in the browser with PptxGenJS. The PDF button uses the browser's print dialog. Font and library licences are in `assets/fonts/licenses/` and `assets/vendor/licenses/`.
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`. A production build runs with `npm run build` and `npm start`.
+
+The demo runs fully in the browser. It has no account, AI service, database or payment system. The PowerPoint download is built in the browser with PptxGenJS 4.0.1 (MIT, installed from npm). The PDF button uses the browser's print dialog. Font licences are in `public/assets/fonts/licenses/`.
+
+## Backend REST API
+
+The backend is a separate project outside this folder: `../lectern-api`. It is an Express 5 service with in-memory deck storage.
+
+```bash
+cd ../lectern-api
+npm install
+npm run dev
+```
+
+It listens on `http://localhost:4000` and exposes health, catalog, outline and deck endpoints. See `../lectern-api/README.md` for the endpoint table.
+
+The site calls the API only when `NEXT_PUBLIC_API_URL` is set. With it set, a new topic is sent to `POST /api/outlines` and the returned slide titles fill the outline dialog. If the request fails, the local outline is used. Without the variable the site runs preview-only and the copy still promises that nothing is uploaded.
+
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:4000 npm run dev
+```
+
+Set the same variable on the host (for Vercel: `vercel env add NEXT_PUBLIC_API_URL production`) and redeploy, because Next.js writes it into the client bundle at build time.
+
+## Project structure
+
+```
+Lectern/                 Next.js website (this folder)
+  app/                   Layout, page, global CSS, icon
+  components/            React components and the deck state hook
+  lib/deck.ts            Deck data and rules
+  public/assets/         Fonts, images
+lectern-api/             REST API (outside this project)
+  src/                   Express app, routes, data, schemas, store
+  test/                  Node test suite
+```
 
 The interface polish pass used [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Deployment
 
-The site is deployed on **Cloudflare Pages**, connected to this repository:
+The Next.js site is live on **Vercel** as a new project `lectern`:
+
+- https://lectern-bay.vercel.app
+- Deploy with `vercel deploy --prod --yes --name lectern`.
 
 | | |
 |---|---|
-| Live URL | https://lectern-48a.pages.dev |
-| Cloudflare project | `lectern` (Workers & Pages dashboard) |
-| Production branch | `main` — every push deploys automatically |
-| Preview deploys | every other branch and pull request gets its own URL |
-| Build command | none (static files are served from the repo root) |
+| Build command | `npm run build` (Vercel detects Next.js) |
+| Output | Next.js default |
+| Node version | 22 |
 
-No manual deploy step exists: push to `main` and Cloudflare builds and publishes. Pull requests get preview URLs, and Cloudflare comments them on the PR.
+The old static project and https://lectern-48a.pages.dev still serve the previous version. The REST API is deployed separately from `../lectern-api`; it keeps data in memory, so it needs a host that keeps one process running.
 
 ## Confidence labels
 - **Verified**: read from the vendor's or a named source's page in December 2026.
