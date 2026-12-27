@@ -37,7 +37,9 @@ The demo runs fully in the browser. It has no account, AI service, database or p
 
 ## Backend REST API
 
-The backend is a separate project outside this folder: `../lectern-api`. It is an Express 5 service with in-memory deck storage.
+The backend is a separate project outside this folder: `../lectern-api`. It runs as an Express 5 service locally and as a Cloudflare Worker in production, and it keeps decks in a Durable Object.
+
+Live API: **https://lectern-api.jobelgolde43.workers.dev**
 
 ```bash
 cd ../lectern-api
@@ -53,7 +55,7 @@ The site calls the API only when `NEXT_PUBLIC_API_URL` is set. With it set, a ne
 NEXT_PUBLIC_API_URL=http://localhost:4000 npm run dev
 ```
 
-Set the same variable on the host (for Vercel: `vercel env add NEXT_PUBLIC_API_URL production`) and redeploy, because Next.js writes it into the client bundle at build time.
+Set the same variable on the host (for Vercel: `vercel env add NEXT_PUBLIC_API_URL production`) and redeploy, because Next.js writes it into the client bundle at build time. The Vercel project already has it set to the live API URL above.
 
 ## Project structure
 
@@ -74,8 +76,10 @@ The interface polish pass used [unslop](https://github.com/heydamir/unslop) by D
 
 The Next.js site is live on **Vercel** as a new project `lectern`:
 
-- https://lectern-bay.vercel.app
-- Deploy with `vercel deploy --prod --yes --name lectern`.
+- Site: https://lectern-bay.vercel.app
+- API: https://lectern-api.jobelgolde43.workers.dev
+- Deploy the site with `vercel deploy --prod --yes --name lectern`.
+- Deploy the API with `cd ../lectern-api && npx wrangler deploy`.
 
 | | |
 |---|---|
