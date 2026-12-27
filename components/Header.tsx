@@ -48,6 +48,7 @@ export function Header({ onFocusPrompt }: HeaderProps) {
           <a href="#templates">Themes</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
+          <a href="/dashboard">Dashboard</a>
           <a className="header-cta" href="#make" data-focus-prompt onClick={follow}>Make a deck</a>
         </nav>
       </div>
