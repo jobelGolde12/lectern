@@ -20,7 +20,7 @@ A preview site is built from this plan. It is now a Next.js 16 project (App Rout
 | `app/page.tsx` | Landing page and structured data (JSON-LD) |
 | `app/dashboard/page.tsx` | Dashboard at `/dashboard`: topic box, outline, editor, present and export |
 | `app/globals.css` | Editorial layout, six slide themes, responsive rules and print styles |
-| `components/` | Page sections, editor demo, dialogs and the deck state hook. `Hero` and `DashboardShell` share `Composer` and `EditorDemo` |
+| `components/` | Page sections, editor demo, dialogs and the deck state hook. `Hero` shows the `EditorDemo` preview and links to `/dashboard`; `DashboardShell` hosts `Composer` (topic to outline to slides) and `EditorDemo` |
 | `lib/deck.ts` | Deck types, themes, layouts, presets and text rewrite rules |
 | `lib/api.ts` | Optional REST API client for outlines (`NEXT_PUBLIC_API_URL`) |
 | `public/assets/` | Self-hosted fonts, three demo images |

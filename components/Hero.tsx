@@ -1,19 +1,15 @@
 "use client";
 
-import { Composer } from "@/components/Composer";
 import { EditorDemo } from "@/components/EditorDemo";
-import { apiEnabled } from "@/lib/api";
-import type { PresetKey } from "@/lib/deck";
 import type { DeckController } from "@/components/useDeck";
 
 interface HeroProps {
   controller: DeckController;
-  onStart: (prompt: string, preset: PresetKey | null) => void;
   onPresent: () => void;
   onExport: () => void;
 }
 
-export function Hero({ controller, onStart, onPresent, onExport }: HeroProps) {
+export function Hero({ controller, onPresent, onExport }: HeroProps) {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="container hero-grid">
@@ -22,7 +18,13 @@ export function Hero({ controller, onStart, onPresent, onExport }: HeroProps) {
           <h1 id="hero-title">A deck that <em>survives</em> PowerPoint</h1>
           <p className="hero-lede">Start with a sentence. Shape the outline. Get an editable presentation that still looks like your preview when you open the file.</p>
 
-          <Composer onStart={onStart} />
+          <div className="hero-actions">
+            <a className="btn btn-ink btn-hero" href="/dashboard">
+              Make a deck in the dashboard
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+            </a>
+            <p>Type a topic on the dashboard. Shape the outline, then generate the slides.</p>
+          </div>
         </div>
 
         <div className="hero-visual">
@@ -31,7 +33,7 @@ export function Hero({ controller, onStart, onPresent, onExport }: HeroProps) {
               <span className="live-dot" aria-hidden="true"></span>Interactive preview
             </span>
             <span className="demo-caption-note">
-              {apiEnabled ? "Click around · edits stay in this browser" : "Click around · everything stays in this browser"}
+              Click around · edits stay in this browser
             </span>
           </div>
 

@@ -92,9 +92,11 @@ export function OutlineDialog({ request, onClose, onComplete }: OutlineDialogPro
       if (!outline || cancelled || editedRef.current) return;
       setPendingDeck(current => {
         if (!current) return current;
-        const slides = current.slides.map((slide, index) => {
-          const title = outline.titles[index];
-          return title ? { ...slide, title } : slide;
+        const slides = outline.titles.map((title, index) => {
+          const template = current.slides[index];
+          return template
+            ? { ...template, title }
+            : { layout: "two-column" as const, kicker: "", title, bullets: ["Add your first point"], notes: "" };
         });
         const theme = outline.theme && THEMES[outline.theme as keyof typeof THEMES] ? (outline.theme as Deck["theme"]) : current.theme;
         return { ...current, title: outline.title, theme, slides };
@@ -328,7 +330,9 @@ export function OutlineDialog({ request, onClose, onComplete }: OutlineDialogPro
             </ol>
             <div className="modal-actions">
               <button className="btn btn-quiet" type="button" id="outline-back" onClick={close}>Back</button>
-              <span className="modal-note">5 slides · about 15 seconds</span>
+              <span className="modal-note">
+                {pendingDeck?.slides.length ?? 5} slides · about {Math.max(10, (pendingDeck?.slides.length ?? 5) * 3)} seconds
+              </span>
               <button className="btn btn-ink" type="submit" id="generate-btn">
                 Generate slides <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
               </button>

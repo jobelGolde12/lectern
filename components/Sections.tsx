@@ -57,7 +57,7 @@ export function Why() {
   );
 }
 
-export function How({ onFocusPrompt }: { onFocusPrompt: () => void }) {
+export function How() {
   return (
     <section className="section how" id="how" aria-labelledby="how-title">
       <div className="container how-grid">
@@ -65,15 +65,7 @@ export function How({ onFocusPrompt }: { onFocusPrompt: () => void }) {
           <p className="eyebrow">How it works</p>
           <h2 className="display" id="how-title">Three steps. <em>No blank canvas</em></h2>
           <p className="how-lede">Bring a topic in your own words. Lectern proposes the shape of the deck. You stay in charge of what goes on each slide.</p>
-          <a
-            className="text-link"
-            href="#make"
-            data-focus-prompt
-            onClick={event => {
-              event.preventDefault();
-              onFocusPrompt();
-            }}
-          >
+          <a className="text-link" href="/dashboard">
             Try it with a topic <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" /></svg>
           </a>
         </div>
@@ -150,22 +142,14 @@ export function Audience() {
   );
 }
 
-export function Closing({ onFocusPrompt }: { onFocusPrompt: () => void }) {
+export function Closing() {
   return (
     <section className="closing" aria-labelledby="closing-title">
       <div className="container closing-inner">
         <p className="eyebrow eyebrow-light">Your turn</p>
         <h2 id="closing-title">Your next deck starts with <em>one sentence</em></h2>
         <div className="closing-action">
-          <a
-            className="btn btn-paper"
-            href="#make"
-            data-focus-prompt
-            onClick={event => {
-              event.preventDefault();
-              onFocusPrompt();
-            }}
-          >
+          <a className="btn btn-paper" href="/dashboard">
             Start in the live demo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
           </a>
           <p>No account needed · just a topic</p>

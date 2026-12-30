@@ -2,17 +2,13 @@
 
 import { useState } from "react";
 
-interface PricingProps {
-  onFocusPrompt: () => void;
-}
-
 function Check() {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 4.8" /></svg>
   );
 }
 
-export function Pricing({ onFocusPrompt }: PricingProps) {
+export function Pricing() {
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
   const yearly = billing === "yearly";
 
@@ -43,15 +39,7 @@ export function Pricing({ onFocusPrompt }: PricingProps) {
               <span className="price-currency">$</span><span className="price-amount">0</span><span className="price-period">/ month</span>
             </p>
             <p className="price-note">Free to start · no card needed</p>
-            <a
-              className="btn btn-outline price-cta"
-              href="#make"
-              data-focus-prompt
-              onClick={event => {
-                event.preventDefault();
-                onFocusPrompt();
-              }}
-            >
+            <a className="btn btn-outline price-cta" href="/dashboard">
               Try the demo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
             </a>
             <ul className="feature-list">
@@ -77,15 +65,7 @@ export function Pricing({ onFocusPrompt }: PricingProps) {
             <p className="price-note" id="pro-note">
               {yearly ? "About $3.25 a month, billed yearly · save $21" : "Billed monthly · cancel in two clicks"}
             </p>
-            <a
-              className="btn btn-light price-cta"
-              href="#make"
-              data-focus-prompt
-              onClick={event => {
-                event.preventDefault();
-                onFocusPrompt();
-              }}
-            >
+            <a className="btn btn-light price-cta" href="/dashboard">
               Try the demo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
             </a>
             <ul className="feature-list">

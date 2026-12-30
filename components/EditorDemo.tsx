@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { LAYOUTS, THEMES, type LayoutId } from "@/lib/deck";
 import { SlideView } from "@/components/SlideView";
-import { apiEnabled } from "@/lib/api";
 import type { DeckController } from "@/components/useDeck";
 
 function Lines({ x, ys, widths = [15, 13, 14] }: { x: number; ys: number[]; widths?: number[] }) {
@@ -131,7 +130,7 @@ export function EditorDemo({ controller, onPresent, onExport }: EditorDemoProps)
               Theme · <span id="theme-btn-label">{theme.name}</span>
             </span>
           </button>
-          <button className="demo-btn" id="present-btn" type="button" onClick={onPresent}>
+          <button className="demo-btn" id="present-btn" type="button" aria-label="Present" onClick={onPresent}>
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5 12 8l-7 4.5z" /></svg>
             <span className="demo-btn-label">Present</span>
           </button>
@@ -258,7 +257,7 @@ export function EditorDemo({ controller, onPresent, onExport }: EditorDemoProps)
           <kbd>←</kbd><kbd>→</kbd> browse slides
         </span>
         <span className="demo-foot-note">
-          {apiEnabled ? "Edits stay in this browser. Only a new topic goes to the API." : "Nothing is uploaded."}
+          Edits stay in this browser. New topics go to AI on the server.
         </span>
         <button className="reset-btn" id="reset-demo" type="button" onClick={controller.resetDemo}>
           Reset demo

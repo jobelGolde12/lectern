@@ -3,11 +3,7 @@
 import { useEffect, useState } from "react";
 import { Brand } from "@/components/Brand";
 
-interface HeaderProps {
-  onFocusPrompt: () => void;
-}
-
-export function Header({ onFocusPrompt }: HeaderProps) {
+export function Header() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -20,12 +16,6 @@ export function Header({ onFocusPrompt }: HeaderProps) {
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
-
-  function follow(event: React.MouseEvent<HTMLAnchorElement>) {
-    event.preventDefault();
-    setOpen(false);
-    onFocusPrompt();
-  }
 
   return (
     <header className="site-header" id="top">
@@ -49,7 +39,7 @@ export function Header({ onFocusPrompt }: HeaderProps) {
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
           <a href="/dashboard">Dashboard</a>
-          <a className="header-cta" href="#make" data-focus-prompt onClick={follow}>Make a deck</a>
+          <a className="header-cta" href="/dashboard">Make a deck</a>
         </nav>
       </div>
     </header>
