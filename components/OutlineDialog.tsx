@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { createDeck, type Deck, type PresetKey } from "@/lib/deck";
-import { apiEnabled, fetchOutline } from "@/lib/api";
+import { THEMES, createDeck, type Deck, type PresetKey } from "@/lib/deck";
+import { fetchOutline, fetchSlides } from "@/lib/api";
 
 export interface OutlineRequest {
   prompt: string;
@@ -36,6 +36,7 @@ export function OutlineDialog({ request, onClose, onComplete }: OutlineDialogPro
   const token = useRef(0);
   const generatingRef = useRef(false);
   const editedRef = useRef(false);
+  const genAbort = useRef<AbortController | null>(null);
 
   const [pendingDeck, setPendingDeck] = useState<Deck | null>(null);
   const [stage, setStage] = useState<Stage>("outline");
@@ -54,6 +55,8 @@ export function OutlineDialog({ request, onClose, onComplete }: OutlineDialogPro
   function resetGeneration() {
     token.current += 1;
     clearTimers();
+    genAbort.current?.abort();
+    genAbort.current = null;
     generatingRef.current = false;
     setStage("outline");
     setProgress(0);
@@ -85,19 +88,18 @@ export function OutlineDialog({ request, onClose, onComplete }: OutlineDialogPro
 
     const abort = new AbortController();
     let cancelled = false;
-    if (apiEnabled) {
-      fetchOutline(request.prompt, request.preset, abort.signal).then(outline => {
-        if (!outline || cancelled || editedRef.current) return;
-        setPendingDeck(current => {
-          if (!current) return current;
-          const slides = current.slides.map((slide, index) => {
-            const title = outline.titles[index];
-            return title ? { ...slide, title } : slide;
-          });
-          return { ...current, title: outline.title, slides };
+    fetchOutline(request.prompt, request.preset, abort.signal).then(outline => {
+      if (!outline || cancelled || editedRef.current) return;
+      setPendingDeck(current => {
+        if (!current) return current;
+        const slides = current.slides.map((slide, index) => {
+          const title = outline.titles[index];
+          return title ? { ...slide, title } : slide;
         });
+        const theme = outline.theme && THEMES[outline.theme as keyof typeof THEMES] ? (outline.theme as Deck["theme"]) : current.theme;
+        return { ...current, title: outline.title, theme, slides };
       });
-    }
+    });
 
     return () => {
       cancelled = true;
@@ -121,6 +123,28 @@ export function OutlineDialog({ request, onClose, onComplete }: OutlineDialogPro
     }
   }
 
+  function applyGenerated(target: Deck, generated: Awaited<ReturnType<typeof fetchSlides>>): Deck {
+    if (!generated) return target;
+    const slides = target.slides.map((slide, index) => {
+      const next = generated.slides[index];
+      if (!next) return slide;
+      return {
+        ...slide,
+        title: next.title || slide.title,
+        kicker: next.kicker || slide.kicker,
+        layout: next.layout,
+        bullets: next.bullets.length ? next.bullets : slide.bullets,
+        notes: next.notes || slide.notes,
+      };
+    });
+    return {
+      ...target,
+      title: generated.title || target.title,
+      theme: generated.theme && THEMES[generated.theme] ? generated.theme : target.theme,
+      slides,
+    };
+  }
+
   function startGeneration(target: Deck) {
     generatingRef.current = true;
     token.current += 1;
@@ -131,6 +155,19 @@ export function OutlineDialog({ request, onClose, onComplete }: OutlineDialogPro
     setGenStep("Starting from your approved outline.");
     setProgress(0);
     setRows(target.slides.map(slide => ({ title: slide.title, status: "idle" })));
+
+    genAbort.current?.abort();
+    const controller = new AbortController();
+    genAbort.current = controller;
+    const preset: PresetKey | null =
+      target.key === "climate" || target.key === "pitch" || target.key === "workshop" ? target.key : null;
+    const generatedPromise = fetchSlides(
+      target.prompt,
+      preset,
+      target.slides.map(slide => slide.title),
+      target.theme,
+      controller.signal,
+    );
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const stepDelay = reduceMotion ? 60 : 320;
@@ -148,21 +185,24 @@ export function OutlineDialog({ request, onClose, onComplete }: OutlineDialogPro
       }, index * stepDelay));
     });
 
-    timers.current.push(setTimeout(() => {
+    timers.current.push(setTimeout(async () => {
       if (run !== token.current) return;
       setRows(current => current.map(row => ({ ...row, status: "done" })));
       setProgress(100);
       setGenStep("Done. Opening your deck…");
       setGenTitle("Your deck is ready.");
-    }, count * stepDelay));
-
-    timers.current.push(setTimeout(() => {
+      const generated = await generatedPromise;
       if (run !== token.current) return;
-      generatingRef.current = false;
-      clearTimers();
-      onComplete(target);
-      dialogRef.current?.close();
-    }, count * stepDelay + finalDelay));
+      const finished = applyGenerated(target, generated);
+      timers.current.push(setTimeout(() => {
+        if (run !== token.current) return;
+        generatingRef.current = false;
+        genAbort.current = null;
+        clearTimers();
+        onComplete(finished);
+        dialogRef.current?.close();
+      }, finalDelay));
+    }, count * stepDelay));
   }
 
   function move(index: number, direction: number) {

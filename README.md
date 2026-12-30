@@ -34,7 +34,20 @@ npm run dev
 
 Open `http://localhost:3000`. A production build runs with `npm run build` and `npm start`.
 
-The demo runs fully in the browser. It has no account, AI service, database or payment system. The PowerPoint download is built in the browser with PptxGenJS 4.0.1 (MIT, installed from npm). The PDF button uses the browser's print dialog. Font licences are in `public/assets/fonts/licenses/`.
+The demo runs fully in the browser. It has no account, database or payment system. The PowerPoint download is built in the browser with PptxGenJS 4.0.1 (MIT, installed from npm). The PDF button uses the browser's print dialog. Font licences are in `public/assets/fonts/licenses/`.
+
+## AI
+
+The outline and slide content can come from AI through OpenRouter. The browser calls the local route `POST /api/ai`. That route runs on the server and reads `OPENROUTER_API_KEY` from the environment. The key never goes to the browser.
+
+Set these variables in `.env` (not committed):
+
+| Name | Required | Purpose |
+|---|---|---|
+| `OPENROUTER_API_KEY` | Yes, for AI | OpenRouter API key |
+| `OPENROUTER_MODEL` | No | OpenRouter model id. Default: `openai/gpt-4o-mini` |
+
+When the key is missing or the AI call fails, the dialog uses the local preset content and the optional REST API as before.
 
 ## Backend REST API
 
